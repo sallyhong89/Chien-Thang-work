@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Chiến Thắng Work</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#f0f4ff;font-family:-apple-system,sans-serif;max-width:480px;margin:0 auto;min-height:100vh;}
+input,select,textarea,button{font-family:inherit;}
+.header{background:#1a3a8f;padding:14px 16px;position:sticky;top:0;z-index:100;}
+.hrow{display:flex;align-items:center;gap:10px;}
+.logo{width:34px;height:34px;border-radius:9px;background:#f59e0b;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.htitle{color:#fff;font-weight:800;font-size:15px;}
+.hsub{color:rgba(255,255,255,0.65);font-size:11px;}
+.hdate{margin-left:auto;color:#fff;font-weight:700;font-size:12px;}
+.content{padding:16px 14px 90px;}
+.tab{display:none;}
+.tab.active{display:block;}
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid #dde3f0;display:flex;z-index:100;}
+.nbtn{flex:1;padding:10px 4px 8px;border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;border-top:2px solid transparent;}
+.nbtn.on{border-top-color:#1a3a8f;}
+.nicon{font-size:20px;}
+.nlabel{font-size:11px;font-weight:700;color:#64748b;}
+.nbtn.on .nlabel{color:#1a3a8f;}
+.shead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.stitle{font-size:19px;font-weight:800;color:#1e293b;}
+.pbtn{background:#1a3a8f;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-weight:700;font-size:13px;}
+.sgrid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:14px;}
+.scard{background:#fff;border-radius:10px;padding:10px 8px;text-align:center;border:1px solid #dde3f0;}
+.sval{font-size:22px;font-weight:800;line-height:1;}
+.slab{font-size:10px;color:#64748b;margin-top:2px;}
+.sbox{width:100%;padding:8px 11px;border:1px solid #dde3f0;border-radius:8px;font-size:13px;margin-bottom:10px;background:#fff;}
+.fbar{display:flex;gap:5px;margin-bottom:12px;overflow-x:auto;padding-bottom:2px;}
+.fbtn{padding:5px 11px;border-radius:20px;border:1px solid #dde3f0;background:#fff;color:#64748b;font-size:11px;font-weight:600;white-space:nowrap;}
+.fbtn.on{background:#1a3a8f;color:#fff;border-color:#1a3a8f;}
+.clist{display:flex;flex-direction:column;gap:8px;}
+.cvcard{background:#fff;border-radius:10px;padding:12px 13px;border:1px solid #dde3f0;border-left:3px solid #1a3a8f;}
+.cvcard.qh{border-color:#fca5a5;border-left-color:#dc2626;}
+.cvtitle{font-weight:700;font-size:13px;color:#1e293b;margin-bottom:5px;line-height:1.3;}
+.badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.bdg{font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap;}
+.cmeta{margin-top:6px;font-size:11px;color:#64748b;}
+.crow{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex-shrink:0;}
+.empty{text-align:center;padding:32px;color:#64748b;}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:200;display:flex;align-items:flex-end;justify-content:center;}
+.hidden{display:none!important;}
+.sheet{background:#fff;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:20px;max-height:88vh;overflow-y:auto;}
+.shr{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.shtitle{font-size:16px;font-weight:800;color:#1e293b;}
+.xcbtn{background:#f1f5f9;border:none;border-radius:50%;width:30px;height:30px;font-size:16px;color:#64748b;}
+.field{margin-bottom:12px;}
+.field label{font-size:12px;font-weight:600;color:#64748b;display:block;margin-bottom:4px;}
+.field input,.field select,.field textarea{width:100%;padding:9px 11px;border:1px solid #dde3f0;border-radius:8px;font-size:14px;background:#fff;}
+.field textarea{resize:none;}
+.bfull{width:100%;padding:12px;border:none;border-radius:10px;font-weight:700;font-size:14px;margin-top:4px;}
+.bblue{background:#1a3a8f;color:#fff;}
+.bred{background:#fef2f2;color:#dc2626;border:1px solid #fca5a5;}
+.bgray{background:#f1f5f9;color:#1e293b;border:none;}
+.brow{display:flex;gap:10px;}
+.nvcard{background:#fff;border-radius:10px;padding:11px 13px;border:1px solid #dde3f0;display:flex;align-items:center;gap:12px;}
+.nvinfo{flex:1;min-width:0;}
+.nvname{font-weight:700;font-size:14px;color:#1e293b;}
+.nvsub{font-size:12px;color:#64748b;margin-top:2px;}
+.nvph{font-size:11px;font-weight:600;padding:1px 7px;border-radius:20px;display:inline-block;margin-top:3px;}
+.nvact{display:flex;gap:6px;}
+.ibtn{border:none;border-radius:8px;width:32px;height:32px;font-size:15px;background:#f0f4ff;}
+.ibtn.r{background:#fef2f2;}
+.rcard{background:#fff;border-radius:12px;padding:16px;border:1px solid #dde3f0;margin-bottom:12px;}
+.rtitle{font-weight:700;font-size:14px;margin-bottom:12px;}
+.dwrap{display:flex;gap:16px;align-items:center;}
+.dstats{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12px;}
+.brow2{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.blab{font-size:12px;font-weight:600;width:90px;flex-shrink:0;color:#1e293b;}
+.btrack{flex:1;height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden;}
+.bfill{height:100%;border-radius:4px;background:#1a3a8f;}
+.bnum{font-size:11px;color:#64748b;width:40px;text-align:right;}
+.prow{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.pinfo{flex:1;min-width:0;}
+.pname{font-size:12px;font-weight:700;color:#1e293b;margin-bottom:3px;}
+.ppct{text-align:right;min-width:55px;}
+.pval{font-size:13px;font-weight:800;}
+.psub{font-size:10px;color:#64748b;}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="hrow">
+    <div class="logo">🏫</div>
+    <div><div class="htitle">Chiến Thắng Work</div><div class="hsub">Trung tâm GDNN Lái xe</div></div>
+    <div class="hdate" id="hdate"></div>
+  </div>
+</div>
+<div class="content">
+  <div class="tab active" id="tcv"></div>
+  <div class="tab" id="tns"></div>
+  <div class="tab" id="tbc"></div>
+</div>
+<nav class="bnav">
+  <button class="nbtn on" id="nb_cv" onclick="sw('cv')"><span class="nicon">📋</span><span class="nlabel">Công việc</span></button>
+  <button class="nbtn" id="nb_ns" onclick="sw('ns')"><span class="nicon">👥</span><span class="nlabel">Nhân sự</span></button>
+  <button class="nbtn" id="nb_bc" onclick="sw('bc')"><span class="nicon">📊</span><span class="nlabel">Báo cáo</span></button>
+</nav>
+
+<!-- Sheet giao việc -->
+<div class="overlay hidden" id="sCv">
+  <div class="sheet">
+    <div class="shr"><div class="shtitle">Giao việc mới</div><button class="xcbtn" onclick="cls('sCv')">×</button></div>
+    <div class="field"><label>Tiêu đề *</label><input type="text" id="f_td" placeholder="Nhập tiêu đề..."></div>
+    <div class="field"><label>Người giao</label><select id="f_ng"></select></div>
+    <div class="field"><label>Người thực hiện *</label><select id="f_nn"></select></div>
+    <div class="field"><label>Hạn hoàn thành *</label><input type="date" id="f_han"></div>
+    <div class="field"><label>Ưu tiên</label>
+      <select id="f_ut"><option value="cao">🔴 Cao</option><option value="trung_binh" selected>🟡 Trung bình</option><option value="thap">🟢 Thấp</option></select>
+    </div>
+    <div class="field"><label>Trạng thái</label>
+      <select id="f_tt"><option value="chua_bat_dau">Chưa làm</option><option value="dang_lam">Đang làm</option><option value="cho_duyet">Chờ duyệt</option><option value="hoan_thanh">Hoàn thành</option></select>
+    </div>
+    <div class="field"><label>Mô tả</label><textarea id="f_md" rows="3"></textarea></div>
+    <button class="bfull bblue" onclick="addCV()">Giao việc</button>
+  </div>
+</div>
+
+<!-- Sheet chi tiết CV -->
+<div class="overlay hidden" id="sDet">
+  <div class="sheet">
+    <div class="shr"><div class="shtitle">Chi tiết</div><button class="xcbtn" onclick="cls('sDet')">×</button></div>
+    <div id="detContent"></div>
+  </div>
+</div>
+
+<!-- Sheet nhân sự -->
+<div class="overlay hidden" id="sNs">
+  <div class="sheet">
+    <div class="shr"><div class="shtitle" id="nsTitle">Thêm nhân sự</div><button class="xcbtn" onclick="cls('sNs')">×</button></div>
+    <div class="field"><label>Họ và tên *</label><input type="text" id="n_ten" placeholder="Nhập họ và tên..."></div>
+    <div class="field"><label>Chức vụ</label><input type="text" id="n_cv" placeholder="VD: Giáo viên..."></div>
+    <div class="field"><label>Bộ phận</label>
+      <select id="n_ph">
+        <option>BGĐ</option><option>Phòng ĐT</option><option>Kỹ thuật</option>
+        <option>Tổ GV</option><option>Hành chính</option><option>Kế toán</option><option>Khác</option>
+      </select>
+    </div>
+    <button class="bfull bblue" id="nsSub" onclick="subNS()">Thêm nhân sự</button>
+  </div>
+</div>
+
+<!-- Sheet xóa NS -->
+<div class="overlay hidden" id="sXoa">
+  <div class="sheet">
+    <div class="shr"><div class="shtitle">Xác nhận xóa</div><button class="xcbtn" onclick="cls('sXoa')">×</button></div>
+    <div id="xoaMsg" style="text-align:center;padding:10px 0 20px;font-size:14px;color:#1e293b;"></div>
+    <div class="brow">
+      <button class="bfull bgray" onclick="cls('sXoa')">Hủy</button>
+      <button class="bfull bblue" id="xoaOk" style="background:#dc2626;">Xóa</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var NV = JSON.parse(localStorage.getItem('ct_nv') || 'null') || [
+  {id:1,ten:"Đinh Thị Hương Chi",cv:"Giám đốc",ph:"BGĐ"},
+  {id:2,ten:"Nguyễn Thu Hồng",cv:"Phó GĐ Đào tạo",ph:"BGĐ"},
+  {id:3,ten:"Lê Quốc Trung",cv:"Phó GĐ Sát hạch",ph:"BGĐ"},
+  {id:4,ten:"Trần Văn Chí Công",cv:"Trưởng phòng ĐT",ph:"Phòng ĐT"},
+  {id:5,ten:"Lê Thành Ý",cv:"NV IT",ph:"Phòng ĐT"},
+  {id:6,ten:"Văn Châu Linh",cv:"Nhân viên",ph:"Phòng ĐT"},
+  {id:7,ten:"Bùi Thị Thơm",cv:"Nhân viên",ph:"Phòng ĐT"},
+  {id:8,ten:"Phạm Thị Hường",cv:"NV ĐT/HC",ph:"Phòng ĐT"},
+  {id:9,ten:"Trần Khánh Vy",cv:"Nhân viên",ph:"Phòng ĐT"},
+  {id:10,ten:"Huỳnh Mai Quốc Huy",cv:"Nhân viên",ph:"Phòng ĐT"},
+  {id:11,ten:"Châu Lâm Hoàng Huy",cv:"KTV",ph:"Kỹ thuật"},
+  {id:12,ten:"Nguyễn Trường An",cv:"KTV",ph:"Kỹ thuật"},
+  {id:13,ten:"Phạm Văn Hùng",cv:"Giáo viên",ph:"Tổ GV"},
+  {id:14,ten:"Văn Việt Thương",cv:"Giáo viên",ph:"Tổ GV"},
+  {id:15,ten:"Trần Thanh Liêm",cv:"Giáo viên",ph:"Tổ GV"},
+  {id:16,ten:"Lư Tấn Đạt",cv:"Giáo viên",ph:"Tổ GV"},
+  {id:17,ten:"Phạm Thị Ngân",cv:"Giáo viên",ph:"Tổ GV"},
+  {id:18,ten:"Trương Văn Cường",cv:"Giáo viên",ph:"Tổ GV"},
+  {id:19,ten:"Lê Võ Kiến Trúc",cv:"Giáo viên",ph:"Tổ GV"},
+  {id:20,ten:"Đinh Quyết Thắng",cv:"Giáo viên",ph:"Tổ GV"},
+  {id:21,ten:"Trần Đình Đăng",cv:"Giáo viên",ph:"Tổ GV"},
+  {id:22,ten:"Lê Thanh Giang",cv:"Giáo viên",ph:"Tổ GV"},
+  {id:23,ten:"Võ Anh Khoa",cv:"Giáo viên",ph:"Tổ GV"},
+  {id:24,ten:"Nguyễn Văn Chon",cv:"Giáo viên",ph:"Tổ GV"},
+  {id:25,ten:"Lê Hoàng Long",cv:"Giáo viên",ph:"Tổ GV"},
+  {id:26,ten:"Nguyễn Đình Thuần",cv:"Giáo viên",ph:"Tổ GV"},
+  {id:27,ten:"Nguyễn Nam Hiếu",cv:"Giáo viên",ph:"Tổ GV"}
+];
+
+var CV = JSON.parse(localStorage.getItem('ct_cv') || 'null') || [
+  {id:1,td:"Cập nhật hồ sơ học viên khóa B tháng 7",ng:2,nn:4,han:"2026-07-05",tt:"dang_lam",ut:"cao",md:""},
+  {id:2,td:"Kiểm tra phương tiện trước sát hạch",ng:3,nn:11,han:"2026-07-01",tt:"hoan_thanh",ut:"cao",md:""},
+  {id:3,td:"Nộp báo cáo lưu lượng tháng 6 lên Sở XD",ng:2,nn:4,han:"2026-07-03",tt:"cho_duyet",ut:"trung_binh",md:""}
+];
+
+var cvFilter='all', cvSearch='', nsFilter='all', nsSearch='', editNsId=null, curTab='cv';
+
+var ST={chua_bat_dau:{l:"Chưa làm",c:"#94a3b8",b:"#f1f5f9"},dang_lam:{l:"Đang làm",c:"#2952c8",b:"#eff6ff"},cho_duyet:{l:"Chờ duyệt",c:"#d97706",b:"#fffbeb"},hoan_thanh:{l:"Hoàn thành",c:"#16a34a",b:"#f0fdf4"}};
+var UT={cao:{l:"Cao",c:"#dc2626",b:"#fef2f2"},trung_binh:{l:"TB",c:"#d97706",b:"#fffbeb"},thap:{l:"Thấp",c:"#16a34a",b:"#f0fdf4"}};
+var PHC={"BGĐ":"#1a3a8f","Phòng ĐT":"#0891b2","Kỹ thuật":"#d97706","Tổ GV":"#16a34a","Hành chính":"#7c3aed","Kế toán":"#dc2626","Khác":"#94a3b8"};
+var PHL=["BGĐ","Phòng ĐT","Kỹ thuật","Tổ GV","Hành chính","Kế toán","Khác"];
+
+function sNV(){localStorage.setItem('ct_nv',JSON.stringify(NV));}
+function sCV(){localStorage.setItem('ct_cv',JSON.stringify(CV));}
+function gNV(id){for(var i=0;i<NV.length;i++){if(NV[i].id==id)return NV[i];}return null;}
+function isQH(cv){return cv.tt!=='hoan_thanh'&&new Date(cv.han)<new Date();}
+
+function av(ten,sz){
+  sz=sz||32;
+  var w=ten?ten.split(' '):[];
+  var init=w.length>=2?w[w.length-2][0]+w[w.length-1][0]:ten?ten[0]:'?';
+  init=init.toUpperCase();
+  var cls=["#1a3a8f","#16a34a","#dc2626","#d97706","#7c3aed","#0891b2"];
+  var c=ten?cls[ten.charCodeAt(0)%cls.length]:"#94a3b8";
+  return '<div class="av" style="width:'+sz+'px;height:'+sz+'px;background:'+c+';font-size:'+(sz*0.35)+'px;">'+init+'</div>';
+}
+
+function bdg(type,cfg){
+  var c=cfg[type]||{l:type,c:"#64748b",b:"#f1f5f9"};
+  return '<span class="bdg" style="color:'+c.c+';background:'+c.b+';border:1px solid '+c.c+'22;">'+c.l+'</span>';
+}
+
+function cls(id){document.getElementById(id).classList.add('hidden');}
+function opn(id){document.getElementById(id).classList.remove('hidden');}
+
+function sw(tab){
+  curTab=tab;
+  document.getElementById('tcv').className='tab'+(tab=='cv'?' active':'');
+  document.getElementById('tns').className='tab'+(tab=='ns'?' active':'');
+  document.getElementById('tbc').className='tab'+(tab=='bc'?' active':'');
+  document.getElementById('nb_cv').className='nbtn'+(tab=='cv'?' on':'');
+  document.getElementById('nb_ns').className='nbtn'+(tab=='ns'?' on':'');
+  document.getElementById('nb_bc').className='nbtn'+(tab=='bc'?' on':'');
+  if(tab=='cv') rCV();
+  if(tab=='ns') rNS();
+  if(tab=='bc') rBC();
+}
+
+// Header date
+var d=new Date();
+document.getElementById('hdate').textContent=('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear();
+
+// ===== CÔNG VIỆC =====
+function rCV(){
+  var list=[];
+  for(var i=0;i<CV.length;i++){
+    var cv=CV[i];
+    var mf=cvFilter=='all'||cv.tt==cvFilter;
+    var nv=gNV(cv.nn);
+    var ms=!cvSearch||cv.td.toLowerCase().indexOf(cvSearch.toLowerCase())>=0||(nv&&nv.ten.toLowerCase().indexOf(cvSearch.toLowerCase())>=0);
+    if(mf&&ms) list.push(cv);
+  }
+  var tot=CV.length,dl=0,ht=0,qh=0;
+  for(var i=0;i<CV.length;i++){
+    if(CV[i].tt=='dang_lam') dl++;
+    if(CV[i].tt=='hoan_thanh') ht++;
+    if(isQH(CV[i])) qh++;
+  }
+  var fbtns=[['all','Tất cả'],['chua_bat_dau','Chưa làm'],['dang_lam','Đang làm'],['cho_duyet','Chờ duyệt'],['hoan_thanh','Xong']];
+  var fhtml='';
+  for(var i=0;i<fbtns.length;i++){
+    fhtml+='<button class="fbtn'+(cvFilter==fbtns[i][0]?' on':'')+'" onclick="cvFilter=\''+fbtns[i][0]+'\';rCV()">'+fbtns[i][1]+'</button>';
+  }
+  var cards='';
+  if(list.length==0){
+    cards='<div class="empty">Không có công việc nào</div>';
+  } else {
+    for(var i=0;i<list.length;i++){
+      var cv=list[i];
+      var nvR=gNV(cv.nn),nvG=gNV(cv.ng);
+      var qhc=isQH(cv);
+      var utc=UT[cv.ut]||UT.trung_binh;
+      cards+='<div class="cvcard'+(qhc?' qh':'')+'" style="border-left-color:'+(qhc?'#dc2626':utc.c)+';" onclick="oDet('+cv.id+')">';
+      cards+='<div class="crow"><div style="flex:1;min-width:0"><div class="cvtitle">'+cv.td+(qhc?'<span style="color:#dc2626;font-size:11px;margin-left:6px">⚠ Quá hạn</span>':'')+'</div>';
+      cards+='<div class="badges">'+bdg(cv.tt,ST)+bdg(cv.ut,UT)+'<span style="font-size:11px;color:#64748b">📅 '+cv.han+'</span></div></div>';
+      cards+=(nvR?av(nvR.ten,32):'')+' </div>';
+      cards+='<div class="cmeta">'+(nvG?nvG.ten:'—')+' → <b style="color:#1e293b">'+(nvR?nvR.ten:'—')+'</b>'+(nvR?' • '+nvR.ph:'')+'</div>';
+      cards+='</div>';
+    }
+  }
+  document.getElementById('tcv').innerHTML=
+    '<div class="shead"><div class="stitle">Giao việc</div><button class="pbtn" onclick="oAddCV()">+ Giao việc</button></div>'+
+    '<div class="sgrid">'+
+    '<div class="scard"><div style="font-size:16px">📋</div><div class="sval" style="color:#1a3a8f">'+tot+'</div><div class="slab">Tổng</div></div>'+
+    '<div class="scard"><div style="font-size:16px">⚡</div><div class="sval" style="color:#2952c8">'+dl+'</div><div class="slab">Đang làm</div></div>'+
+    '<div class="scard"><div style="font-size:16px">✅</div><div class="sval" style="color:#16a34a">'+ht+'</div><div class="slab">Xong</div></div>'+
+    '<div class="scard"><div style="font-size:16px">⚠️</div><div class="sval" style="color:#dc2626">'+qh+'</div><div class="slab">Quá hạn</div></div>'+
+    '</div>'+
+    '<input class="sbox" placeholder="🔍 Tìm việc hoặc người thực hiện..." value="'+cvSearch+'" oninput="cvSearch=this.value;rCV()">'+
+    '<div class="fbar">'+fhtml+'</div>'+
+    '<div class="clist">'+cards+'</div>';
+}
+
+function fillSel(id, withEmpty, emptyTxt){
+  var sel=document.getElementById(id);
+  sel.innerHTML=withEmpty?'<option value="">'+emptyTxt+'</option>':'';
+  for(var i=0;i<NV.length;i++){
+    var o=document.createElement('option');
+    o.value=NV[i].id;
+    o.textContent=NV[i].ten+' ('+NV[i].cv+')';
+    sel.appendChild(o);
+  }
+}
+
+function oAddCV(){
+  fillSel('f_ng',true,'-- Chọn người giao --');
+  fillSel('f_nn',true,'-- Chọn người nhận --');
+  document.getElementById('f_td').value='';
+  document.getElementById('f_han').value='';
+  document.getElementById('f_md').value='';
+  document.getElementById('f_ut').value='trung_binh';
+  document.getElementById('f_tt').value='chua_bat_dau';
+  opn('sCv');
+}
+
+function addCV(){
+  var td=document.getElementById('f_td').value.trim();
+  var nn=document.getElementById('f_nn').value;
+  var han=document.getElementById('f_han').value;
+  if(!td||!nn||!han){alert('Vui lòng điền đủ thông tin (*)');return;}
+  var nc={id:Date.now(),td:td,ng:parseInt(document.getElementById('f_ng').value)||0,nn:parseInt(nn),han:han,tt:document.getElementById('f_tt').value,ut:document.getElementById('f_ut').value,md:document.getElementById('f_md').value.trim()};
+  CV.unshift(nc);
+  sCV();cls('sCv');rCV();
+}
+
+function oDet(id){
+  var cv=null;
+  for(var i=0;i<CV.length;i++){if(CV[i].id==id){cv=CV[i];break;}}
+  if(!cv) return;
+  var nvR=gNV(cv.nn),nvG=gNV(cv.ng);
+  var stBtns='';
+  var stKeys=['chua_bat_dau','dang_lam','cho_duyet','hoan_thanh'];
+  for(var i=0;i<stKeys.length;i++){
+    var k=stKeys[i];var s=ST[k];
+    var active=cv.tt==k;
+    stBtns+='<button onclick="chST('+id+',\''+k+'\')" style="padding:7px 14px;border-radius:20px;border:1.5px solid '+s.c+';background:'+(active?s.c:s.b)+';color:'+(active?'#fff':s.c)+';font-size:12px;font-weight:700;">'+s.l+'</button>';
+  }
+  document.getElementById('detContent').innerHTML=
+    '<div style="font-weight:800;font-size:15px;color:#1e293b;margin-bottom:10px;line-height:1.4">'+cv.td+'</div>'+
+    '<div class="badges" style="margin-bottom:12px">'+bdg(cv.tt,ST)+bdg(cv.ut,UT)+'</div>'+
+    '<div style="background:#f0f4ff;border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:13px">'+
+    '<div style="margin-bottom:4px">📅 Hạn: <b>'+cv.han+'</b></div>'+
+    '<div style="margin-bottom:4px">👤 Giao bởi: <b>'+(nvG?nvG.ten:'—')+'</b></div>'+
+    '<div>👷 Thực hiện: <b>'+(nvR?nvR.ten:'—')+'</b>'+(nvR?'<span style="color:#64748b"> • '+nvR.ph+'</span>':'')+'</div>'+
+    '</div>'+
+    (cv.md?'<div style="font-size:13px;padding:10px 12px;background:#fffbeb;border-radius:8px;border-left:3px solid #f59e0b;margin-bottom:12px">'+cv.md+'</div>':'')+
+    '<div style="font-size:12px;font-weight:700;color:#64748b;margin-bottom:8px">CẬP NHẬT TRẠNG THÁI</div>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">'+stBtns+'</div>'+
+    '<button class="bfull bred" onclick="delCV('+id+')">🗑 Xóa công việc</button>';
+  opn('sDet');
+}
+
+function chST(id,st){
+  for(var i=0;i<CV.length;i++){if(CV[i].id==id){CV[i].tt=st;break;}}
+  sCV();oDet(id);rCV();
+}
+
+function delCV(id){
+  if(!confirm('Xóa công việc này?')) return;
+  var newCV=[];
+  for(var i=0;i<CV.length;i++){if(CV[i].id!=id) newCV.push(CV[i]);}
+  CV=newCV;sCV();cls('sDet');rCV();
+}
+
+// ===== NHÂN SỰ =====
+function rNS(){
+  var list=[];
+  for(var i=0;i<NV.length;i++){
+    var n=NV[i];
+    var ms=!nsSearch||n.ten.toLowerCase().indexOf(nsSearch.toLowerCase())>=0||n.cv.toLowerCase().indexOf(nsSearch.toLowerCase())>=0;
+    var mf=nsFilter=='all'||n.ph==nsFilter;
+    if(ms&&mf) list.push(n);
+  }
+  var fbtns=[['all','Tất cả']];
+  for(var i=0;i<PHL.length;i++) fbtns.push([PHL[i],PHL[i]]);
+  var fhtml='';
+  for(var i=0;i<fbtns.length;i++){
+    fhtml+='<button class="fbtn'+(nsFilter==fbtns[i][0]?' on':'')+'" onclick="nsFilter=\''+fbtns[i][0]+'\';rNS()">'+fbtns[i][1]+'</button>';
+  }
+  var cards='';
+  if(list.length==0){
+    cards='<div class="empty">Không tìm thấy</div>';
+  } else {
+    for(var i=0;i<list.length;i++){
+      var n=list[i];
+      var pc=PHC[n.ph]||'#94a3b8';
+      cards+='<div class="nvcard">'+av(n.ten,40)+
+        '<div class="nvinfo"><div class="nvname">'+n.ten+'</div><div class="nvsub">'+n.cv+'</div>'+
+        '<span class="nvph" style="background:'+pc+'18;color:'+pc+'">'+n.ph+'</span></div>'+
+        '<div class="nvact"><button class="ibtn" onclick="oEditNS('+n.id+')">✏️</button><button class="ibtn r" onclick="cXoa('+n.id+')">🗑</button></div>'+
+        '</div>';
+    }
+  }
+  document.getElementById('tns').innerHTML=
+    '<div class="shead"><div class="stitle">Nhân sự ('+NV.length+')</div><button class="pbtn" onclick="oAddNS()">+ Thêm</button></div>'+
+    '<input class="sbox" placeholder="🔍 Tìm theo tên, chức vụ..." value="'+nsSearch+'" oninput="nsSearch=this.value;rNS()">'+
+    '<div class="fbar">'+fhtml+'</div>'+
+    '<div class="clist">'+cards+'</div>';
+}
+
+function oAddNS(){
+  editNsId=null;
+  document.getElementById('nsTitle').textContent='Thêm nhân sự mới';
+  document.getElementById('nsSub').textContent='Thêm nhân sự';
+  document.getElementById('n_ten').value='';
+  document.getElementById('n_cv').value='';
+  document.getElementById('n_ph').value='Phòng ĐT';
+  opn('sNs');
+}
+
+function oEditNS(id){
+  var n=gNV(id);if(!n) return;
+  editNsId=id;
+  document.getElementById('nsTitle').textContent='Sửa thông tin';
+  document.getElementById('nsSub').textContent='Lưu thay đổi';
+  document.getElementById('n_ten').value=n.ten;
+  document.getElementById('n_cv').value=n.cv;
+  document.getElementById('n_ph').value=n.ph;
+  opn('sNs');
+}
+
+function subNS(){
+  var ten=document.getElementById('n_ten').value.trim();
+  if(!ten){alert('Nhập họ tên!');return;}
+  var data={ten:ten,cv:document.getElementById('n_cv').value.trim(),ph:document.getElementById('n_ph').value};
+  if(editNsId){
+    for(var i=0;i<NV.length;i++){if(NV[i].id==editNsId){NV[i].ten=data.ten;NV[i].cv=data.cv;NV[i].ph=data.ph;break;}}
+  } else {
+    data.id=Date.now();NV.push(data);
+  }
+  sNV();cls('sNs');rNS();
+}
+
+function cXoa(id){
+  var n=gNV(id);if(!n) return;
+  document.getElementById('xoaMsg').innerHTML='Xóa <b>'+n.ten+'</b> khỏi danh sách?<br><span style="color:#64748b;font-size:12px">Công việc đã giao vẫn giữ nguyên.</span>';
+  document.getElementById('xoaOk').onclick=function(){
+    var nw=[];for(var i=0;i<NV.length;i++){if(NV[i].id!=id) nw.push(NV[i]);}
+    NV=nw;sNV();cls('sXoa');rNS();
+  };
+  opn('sXoa');
+}
+
+// ===== BÁO CÁO =====
+function rBC(){
+  var tot=CV.length,ht=0,dl=0,cd=0,qh=0;
+  for(var i=0;i<CV.length;i++){
+    if(CV[i].tt=='hoan_thanh') ht++;
+    if(CV[i].tt=='dang_lam') dl++;
+    if(CV[i].tt=='cho_duyet') cd++;
+    if(isQH(CV[i])) qh++;
+  }
+  var tl=tot>0?Math.round(ht/tot*100):0;
+  var r=32,circ=2*Math.PI*r,dash=tl*circ/100;
+
+  var phSt=[];
+  for(var pi=0;pi<PHL.length;pi++){
+    var p=PHL[pi],cnt=0,pht=0;
+    for(var i=0;i<CV.length;i++){var nv=gNV(CV[i].nn);if(nv&&nv.ph==p){cnt++;if(CV[i].tt=='hoan_thanh') pht++;}}
+    if(cnt>0) phSt.push({p:p,cnt:cnt,ht:pht});
+  }
+
+  var nvSt=[];
+  for(var ni=0;ni<NV.length;ni++){
+    var n=NV[ni],nr=0,nht=0;
+    for(var i=0;i<CV.length;i++){if(CV[i].nn==n.id){nr++;if(CV[i].tt=='hoan_thanh') nht++;}}
+    if(nr>0) nvSt.push({n:n,nr:nr,nht:nht,tl:Math.round(nht/nr*100)});
+  }
+  nvSt.sort(function(a,b){return b.tl-a.tl;});
+
+  var phHtml='';
+  for(var i=0;i<phSt.length;i++){
+    var x=phSt[i];
+    phHtml+='<div class="brow2"><div class="blab">'+x.p+'</div><div class="btrack"><div class="bfill" style="width:'+(x.ht/x.cnt*100)+'%"></div></div><div class="bnum">'+x.ht+'/'+x.cnt+'</div></div>';
+  }
+
+  var nvHtml='';
+  for(var i=0;i<nvSt.length;i++){
+    var x=nvSt[i];
+    var col=x.tl>=70?'#16a34a':x.tl>=40?'#d97706':'#dc2626';
+    nvHtml+='<div class="prow">'+av(x.n.ten,34)+'<div class="pinfo"><div class="pname">'+x.n.ten+'</div><div class="btrack" style="height:6px"><div class="bfill" style="width:'+x.tl+'%;background:'+col+'"></div></div></div><div class="ppct"><div class="pval" style="color:'+col+'">'+x.tl+'%</div><div class="psub">'+x.nht+'/'+x.nr+'</div></div></div>';
+  }
+
+  document.getElementById('tbc').innerHTML=
+    '<div class="stitle" style="margin-bottom:14px">Báo cáo</div>'+
+    '<div class="rcard"><div class="rtitle">📋 Tổng quan công việc</div>'+
+    '<div class="dwrap">'+
+    '<svg width="80" height="80" style="flex-shrink:0">'+
+    '<circle cx="40" cy="40" r="'+r+'" fill="none" stroke="#e2e8f0" stroke-width="9"/>'+
+    '<circle cx="40" cy="40" r="'+r+'" fill="none" stroke="#16a34a" stroke-width="9" stroke-dasharray="'+dash+' '+(circ-dash)+'" stroke-linecap="round" transform="rotate(-90 40 40)"/>'+
+    '<text x="40" y="45" text-anchor="middle" fill="#16a34a" font-size="14" font-weight="800">'+tl+'%</text>'+
+    '</svg>'+
+    '<div class="dstats">'+
+    '<div style="color:#16a34a;font-weight:800">✅ '+ht+' <span style="color:#64748b;font-weight:400">Xong</span></div>'+
+    '<div style="color:#2952c8;font-weight:800">⚡ '+dl+' <span style="color:#64748b;font-weight:400">Đang làm</span></div>'+
+    '<div style="color:#d97706;font-weight:800">⏳ '+cd+' <span style="color:#64748b;font-weight:400">Chờ duyệt</span></div>'+
+    '<div style="color:#dc2626;font-weight:800">⚠️ '+qh+' <span style="color:#64748b;font-weight:400">Quá hạn</span></div>'+
+    '</div></div></div>'+
+    (phHtml?'<div class="rcard"><div class="rtitle">🏢 Theo bộ phận</div>'+phHtml+'</div>':'')+
+    (nvHtml?'<div class="rcard"><div class="rtitle">🏆 Hiệu suất cá nhân</div>'+nvHtml+'</div>':'')+
+    (tot==0?'<div class="empty">Chưa có dữ liệu</div>':'');
+}
+
+rCV();
+</script>
+</body>
+</html>
